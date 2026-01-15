@@ -11,6 +11,7 @@ import com.bank.BankSimulator.service.AccountService;
 import com.bank.BankSimulator.service.AlertService;
 import com.bank.BankSimulator.service.TransactionService;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import spark.Route;
 
@@ -70,6 +71,29 @@ public class ApiServer {
 			
 		});
 		
+		get("/accounts/all",(req,res) -> {
+			System.out.println("/accounts/all api is called");
+			res.type("application/json");
+			
+			return gson.toJson(accountService.listAll());
+			
+		});
+		
+		
+		get("/accounts/:accNo",(req,res) ->{
+			System.out.println("/accounts/acc api is called");
+			res.type("application/json");
+			String accNo = req.params("accNo");
+			try {
+				Account acc = accountService.getAccount(accNo);
+				return gson.toJson(acc);
+				
+			}
+			catch(Exception e) {
+				res.status(404);
+				return gson.toJson("Account not found");
+			}
+		});
 		
 		
 		
