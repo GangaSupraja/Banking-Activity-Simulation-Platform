@@ -3,8 +3,41 @@ const BASE_URL = "http://localhost:8080";
 function showSection(id){
     document.querySelectorAll(".section").forEach(sec => sec.style.display = 'none');
     document.getElementById(id).style.display = 'block';
-}
 
+
+    // clear inputs/results for the section
+    switch(id) {
+        case 'create':
+            document.getElementById("c-name").value = "";
+            document.getElementById("c-email").value = "";
+            document.getElementById("c-balance").value = "";
+            document.getElementById("create-result").innerText = "";
+            break;
+        case 'deposite':
+            document.getElementById("d-acc").value = "";
+            document.getElementById("d-amount").value = "";
+            document.getElementById("deposite-result").innerText = "";
+            break;
+        case 'withdraw':
+            document.getElementById("w-acc").value = "";
+            document.getElementById("w-amount").value = "";
+            document.getElementById("withdraw-result").innerText = "";
+            break;
+        case 'transfer':
+            document.getElementById("t-from").value = "";
+            document.getElementById("t-to").value = "";
+            document.getElementById("t-amount").value = "";
+            document.getElementById("trasfer-result").innerText = "";
+            break;
+        case 'view':
+            document.getElementById("v-acc").value = "";
+            document.getElementById("view-result").innerText = "";
+            break;
+        case 'list':
+            document.getElementById("list-result").innerText = "";
+            break;
+    }
+}
 //create account
 
 function createAccount(){
@@ -101,6 +134,7 @@ function viewAccount(){
     .then(res => res.json())
     .then(data => {
         document.getElementById("view-result").innerText = JSON.stringify(data);
+        console.log("Account is Viewed successfully..!");
     });
 }
 
@@ -109,5 +143,6 @@ function listAccount(){
     .then(res => res.json())
     .then(data => {
         document.getElementById("list-result").innerText = JSON.stringify(data);
+        console.log("All Accounts Viewed successfully..!");
     });
 }
