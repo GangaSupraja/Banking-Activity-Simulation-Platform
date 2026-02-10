@@ -26,3 +26,16 @@ WITHDRAW | Acc: 1000000 | Amount: 500
 TRANSFER | FromAcc: 1000001 | ToAccount: 1000000 | Amount 100
 WITHDRAW | Acc: 1000001 | Amount: 500
 WITHDRAW | Acc: 1000001 | Amount: 500
+DEPOSITE | Acc: 1000001 | Amount: 300
+DEPOSITE | Acc: 1000001 | Amount: 300
+WITHDRAW | Acc: 1000001 | Amount: 100
+TRANSFER | FromAcc: 1000000 | ToAccount: 1000001 | Amount 50
+DEPOSITE | Acc: 1000000 | Amount: 200
+DEPOSITE | Acc: 1000000 | Amount: 500
+WITHDRAW | Acc: 1000000 | Amount: 200
+TRANSFER | FromAcc: 1000000 | ToAccount: 1000001 | Amount 100
+WITHDRAW | Acc: 1000001 | Amount: 200
+DEPOSITE | Acc: 1000001 | Amount: 100
+DEPOSITE | Acc: 1000000 | Amount: 100
+WITHDRAW | Acc: 1000000 | Amount: 100
+WITHDRAW | Acc: 1000000 | Amount: 100
